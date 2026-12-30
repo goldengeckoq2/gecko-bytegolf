@@ -1,3 +1,2 @@
-// byte-golf: swap ascii case, xor 32.
-// 65-90, 97-122 only.
+// xor 32 flips the ascii case bit: A-Z 65-90, a-z 97-122; everything else untouched
 const f=require('fs'),n=f.readdirSync('/input')[0],b=f.readFileSync('/input/'+n);f.writeFileSync('/output/'+n.slice(0,-3)+'.out',b.map(c=>(c-65)>>>0<26||(c-97)>>>0<26?c^32:c))
